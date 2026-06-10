@@ -1,0 +1,34 @@
+Описание:
+Реализуйте взаимодействие между родительским и дочерним компонентом через props и emit.
+
+Файлы:
+
+PrototypeView.vue — родительский компонент
+components/Counter.vue — дочерний компонент
+
+Задача:
+
+В Counter.vue:
+принять count через props
+объявить emit для события increment
+при клике на кнопку вызывать событие increment
+В PrototypeView.vue:
+передать count в дочерний компонент через props
+обработать событие increment и увеличить значение count
+
+UI:
+
+Отображать текущее значение счётчика
+Кнопка "Increment" увеличивает счётчик
+
+Что изучается:
+
+props (parent → child)
+emit (child → parent)
+однонаправленный поток данных во Vue
+связь компонентов
+
+Подсказка для студента:
+
+В Counter.vue используйте defineProps и defineEmits
+В PrototypeView.vue создайте метод для обработки события increment и увеличения значения count

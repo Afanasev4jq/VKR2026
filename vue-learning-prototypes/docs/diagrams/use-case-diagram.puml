@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecase {
+  BorderColor #1E88E5
+  ArrowColor #1E88E5
+  BackgroundColor white
+}
+skinparam actor {
+  BorderColor #1E88E5
+  BackgroundColor white
+}
+
+actor "Пользователь\nучебного комплекса" as User
+
+rectangle "Система учебных прототипов Vue" {
+  usecase "Просмотр\nглавной страницы" as UC_Home
+  usecase "Просмотр каталога\nпрототипов" as UC_Catalog
+  usecase "Просмотр статистики\nи прогресса" as UC_Stats
+  usecase "Выбор учебного\nпрототипа" as UC_Select
+  usecase "Работа с учебным\nпрототипом" as UC_Work
+  usecase "Просмотр\nтеории" as UC_Theory
+  usecase "Просмотр\nподсказок" as UC_Hints
+  usecase "Работа в\nпесочнице" as UC_Sandbox
+  usecase "Просмотр\nрешения" as UC_Solution
+  usecase "Отметка прототипа\nкак пройденного" as UC_Complete
+  usecase "Переход между\nпрототипами" as UC_Navigate
+}
+
+User --> UC_Home
+User --> UC_Catalog
+User --> UC_Select
+User --> UC_Work
+User --> UC_Solution
+User --> UC_Complete
+
+UC_Home .> UC_Stats : <<include>>
+UC_Home .> UC_Catalog : <<include>>
+UC_Select .> UC_Catalog : <<include>>
+UC_Work .> UC_Theory : <<include>>
+UC_Work .> UC_Hints : <<include>>
+UC_Work .> UC_Sandbox : <<include>>
+UC_Work .> UC_Navigate : <<include>>
+UC_Solution .> UC_Navigate : <<include>>
+
+@enduml
